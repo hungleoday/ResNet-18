@@ -1,0 +1,132 @@
+{
+  "seed": 42,
+  "classes": [
+    "butterfly",
+    "cat",
+    "chicken",
+    "cow",
+    "dog",
+    "elephant",
+    "horse",
+    "sheep",
+    "spider",
+    "squirrel"
+  ],
+  "raw_root": "D:\\HUST\\Python-Project\\resnet\\11-18\\raw-img",
+  "split_root": "D:\\HUST\\Python-Project\\resnet\\11-18\\animals10_splits",
+  "selection_method": "Seeded per-class shuffle; first 10 validation, next 65 train pool, remaining holdout test.",
+  "link_method": "NTFS hard links; raw-img remains unchanged.",
+  "source_counts": {
+    "butterfly": 2112,
+    "cat": 1668,
+    "chicken": 3098,
+    "cow": 1866,
+    "dog": 4863,
+    "elephant": 1446,
+    "horse": 2623,
+    "sheep": 1820,
+    "spider": 4821,
+    "squirrel": 1862
+  },
+  "total_images": 26179,
+  "validation_images": 100,
+  "validation_per_class": {
+    "butterfly": 10,
+    "cat": 10,
+    "chicken": 10,
+    "cow": 10,
+    "dog": 10,
+    "elephant": 10,
+    "horse": 10,
+    "sheep": 10,
+    "spider": 10,
+    "squirrel": 10
+  },
+  "train_pool_images": 650,
+  "train_pool_per_class": {
+    "butterfly": 65,
+    "cat": 65,
+    "chicken": 65,
+    "cow": 65,
+    "dog": 65,
+    "elephant": 65,
+    "horse": 65,
+    "sheep": 65,
+    "spider": 65,
+    "squirrel": 65
+  },
+  "holdout_test_images": 25429,
+  "holdout_test_per_class": {
+    "butterfly": 2037,
+    "cat": 1593,
+    "chicken": 3023,
+    "cow": 1791,
+    "dog": 4788,
+    "elephant": 1371,
+    "horse": 2548,
+    "sheep": 1745,
+    "spider": 4746,
+    "squirrel": 1787
+  },
+  "train_images": {
+    "balanced": 300,
+    "unbalanced": 300
+  },
+  "train_per_class": {
+    "balanced": {
+      "butterfly": 30,
+      "cat": 30,
+      "chicken": 30,
+      "cow": 30,
+      "dog": 30,
+      "elephant": 30,
+      "horse": 30,
+      "sheep": 30,
+      "spider": 30,
+      "squirrel": 30
+    },
+    "unbalanced": {
+      "butterfly": 21,
+      "cat": 10,
+      "chicken": 31,
+      "cow": 55,
+      "dog": 65,
+      "elephant": 15,
+      "horse": 26,
+      "sheep": 10,
+      "spider": 48,
+      "squirrel": 19
+    }
+  },
+  "unused_train_pool_images": {
+    "balanced": 350,
+    "unbalanced": 350
+  },
+  "unused_train_pool_per_class": {
+    "balanced": {
+      "butterfly": 35,
+      "cat": 35,
+      "chicken": 35,
+      "cow": 35,
+      "dog": 35,
+      "elephant": 35,
+      "horse": 35,
+      "sheep": 35,
+      "spider": 35,
+      "squirrel": 35
+    },
+    "unbalanced": {
+      "butterfly": 44,
+      "cat": 55,
+      "chicken": 34,
+      "cow": 10,
+      "dog": 0,
+      "elephant": 50,
+      "horse": 39,
+      "sheep": 55,
+      "spider": 17,
+      "squirrel": 46
+    }
+  },
+  "unbalanced_quota_rule": "dog=65, cow=55, cat=10, sheep=10; the remaining 160 are distributed proportionally to raw class counts among the other six classes by largest remainder."
+}

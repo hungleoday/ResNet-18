@@ -1,0 +1,81 @@
+﻿scenario,mode,case,image_name,actual,predicted,predicted_confidence,actual_class_confidence,note
+balanced,head-only,misclassified,OIP-KBL4TH1SUkMfaxNjrORJdQHaEo.jpeg,butterfly,dog,0.9828,0.0058,Model nghiêng rõ về dog trong khi nhãn folder là butterfly; cần kiểm tra ảnh và nhãn gốc.
+balanced,head-only,misclassified,OIP-sv0Fa6e8tfGEbdouczQq_gHaFg.jpeg,butterfly,spider,0.9650,0.0319,Model nghiêng rõ về spider trong khi nhãn folder là butterfly; cần kiểm tra ảnh và nhãn gốc.
+balanced,head-only,misclassified,OIP-W02QIs6MTyjGRHRgzY__PAHaE8.jpeg,butterfly,spider,0.9528,0.0182,Model nghiêng rõ về spider trong khi nhãn folder là butterfly; cần kiểm tra ảnh và nhãn gốc.
+balanced,head-only,correct,OIP-39DZZXHW0VQwcFBD-01USQAAAA.jpeg,butterfly,butterfly,1.0000,1.0000,Đúng theo nhãn folder.
+balanced,head-only,misclassified,1446.jpeg,cat,dog,0.9964,0.0010,Model nghiêng rõ về dog trong khi nhãn folder là cat; cần kiểm tra ảnh và nhãn gốc.
+balanced,head-only,misclassified,1445.jpeg,cat,dog,0.9383,0.0449,Model nghiêng rõ về dog trong khi nhãn folder là cat; cần kiểm tra ảnh và nhãn gốc.
+balanced,head-only,misclassified,1898.jpeg,cat,dog,0.9263,0.0172,Model nghiêng rõ về dog trong khi nhãn folder là cat; cần kiểm tra ảnh và nhãn gốc.
+balanced,head-only,correct,ea37b70f20f6073ed1584d05fb1d4e9fe777ead218ac104497f5c978a7ebb0bb_640.jpg,cat,cat,1.0000,1.0000,Đúng theo nhãn folder.
+balanced,head-only,misclassified,OIP-m8eDCCn8Gd72KJb3fRUY6gHaE8.jpeg,chicken,horse,0.9862,0.0002,Model nghiêng rõ về horse trong khi nhãn folder là chicken; cần kiểm tra ảnh và nhãn gốc.
+balanced,head-only,misclassified,OIP-dR9Iq8V5oJ9r5sN5a6i8XgHaE8.jpeg,chicken,squirrel,0.9486,0.0080,Model nghiêng rõ về squirrel trong khi nhãn folder là chicken; cần kiểm tra ảnh và nhãn gốc.
+balanced,head-only,misclassified,OIP-DjrdnINQUfb38ceWnssIcwHaF8.jpeg,chicken,dog,0.9242,0.0063,Model nghiêng rõ về dog trong khi nhãn folder là chicken; cần kiểm tra ảnh và nhãn gốc.
+balanced,head-only,correct,OIP-yVhqXul8O-x9ao9YOIKvvwHaFh.jpeg,chicken,chicken,1.0000,1.0000,Đúng theo nhãn folder.
+balanced,head-only,misclassified,OIP-G725phaTAmA_QdNdnqIWTwHaE8.jpeg,cow,horse,0.9945,0.0038,Model nghiêng rõ về horse trong khi nhãn folder là cow; cần kiểm tra ảnh và nhãn gốc.
+balanced,head-only,misclassified,OIP-UnD9D4IqB3Tcv2QhYqWoTAHaFj.jpeg,cow,sheep,0.9860,0.0007,Model nghiêng rõ về sheep trong khi nhãn folder là cow; cần kiểm tra ảnh và nhãn gốc.
+balanced,head-only,misclassified,OIP-GO6y1sOBsmld9ONZx14ZJQHaFj.jpeg,cow,cat,0.9857,0.0001,Model nghiêng rõ về cat trong khi nhãn folder là cow; cần kiểm tra ảnh và nhãn gốc.
+balanced,head-only,correct,OIP-r0OQlvx5yEIUZr0DuDJYugHaEK.jpeg,cow,cow,0.9990,0.9990,Đúng theo nhãn folder.
+balanced,head-only,misclassified,OIP--pLfP_C-rvesSFF1tplovAAAAA.jpeg,dog,cat,0.9989,0.0003,Model nghiêng rõ về cat trong khi nhãn folder là dog; cần kiểm tra ảnh và nhãn gốc.
+balanced,head-only,misclassified,OIP-wJ1I1zQ99XuBk1cabOl-MwHaGY.jpeg,dog,horse,0.9769,0.0169,Model nghiêng rõ về horse trong khi nhãn folder là dog; cần kiểm tra ảnh và nhãn gốc.
+balanced,head-only,misclassified,OIP-lwIyWubwpiLRqzdbPUhdCgHaE7.jpeg,dog,chicken,0.9710,0.0063,Model nghiêng rõ về chicken trong khi nhãn folder là dog; cần kiểm tra ảnh và nhãn gốc.
+balanced,head-only,correct,OIP-3K1Y070zliIWG7NWZMpwPQHaE6.jpeg,dog,dog,0.9999,0.9999,Đúng theo nhãn folder.
+balanced,head-only,misclassified,OIP-_qwRm65Dso_Rwqo7A_Su3AHaFj.jpeg,elephant,sheep,0.7269,0.1154,Model nghiêng rõ về sheep trong khi nhãn folder là elephant; cần kiểm tra ảnh và nhãn gốc.
+balanced,head-only,misclassified,OIP-KweePO_Zp32sBaCQ8CXuTAHaE_.jpeg,elephant,cow,0.7074,0.0386,Model nghiêng rõ về cow trong khi nhãn folder là elephant; cần kiểm tra ảnh và nhãn gốc.
+balanced,head-only,misclassified,ea35b80c2df2073ed1584d05fb1d4e9fe777ead218ac104497f5c978a4efbcb0_640.jpg,elephant,sheep,0.6994,0.2097,Model nghiêng rõ về sheep trong khi nhãn folder là elephant; cần kiểm tra ảnh và nhãn gốc.
+balanced,head-only,correct,ea36b00e20f1013ed1584d05fb1d4e9fe777ead218ac104497f5c978a4efb4bb_640.jpg,elephant,elephant,1.0000,1.0000,Đúng theo nhãn folder.
+balanced,head-only,misclassified,OIP-Gua5x3Et5uqDch47RgEH7wHaD4.jpeg,horse,cow,0.9683,0.0158,Model nghiêng rõ về cow trong khi nhãn folder là horse; cần kiểm tra ảnh và nhãn gốc.
+balanced,head-only,misclassified,OIP-iw62la8sr4888-V-S0J1vwHaFc.jpeg,horse,sheep,0.9575,0.0018,Model nghiêng rõ về sheep trong khi nhãn folder là horse; cần kiểm tra ảnh và nhãn gốc.
+balanced,head-only,misclassified,OIP-mVi1hZuktmqik4bPvjwR5gHaE7.jpeg,horse,elephant,0.9418,0.0168,Model nghiêng rõ về elephant trong khi nhãn folder là horse; cần kiểm tra ảnh và nhãn gốc.
+balanced,head-only,correct,OIP-_G7mJhmgMDJ9y_yXm3ArBAHaFj.jpeg,horse,horse,0.9997,0.9997,Đúng theo nhãn folder.
+balanced,head-only,misclassified,OIP-NlEkZYlKT95lGQ49Km2yVwHaEK.jpeg,sheep,dog,0.9717,0.0010,Model nghiêng rõ về dog trong khi nhãn folder là sheep; cần kiểm tra ảnh và nhãn gốc.
+balanced,head-only,misclassified,OIP-tMIp3g1v423ciNjEjTntNAHaDf.jpeg,sheep,cow,0.9599,0.0189,Model nghiêng rõ về cow trong khi nhãn folder là sheep; cần kiểm tra ảnh và nhãn gốc.
+balanced,head-only,misclassified,OIP-jIkReVxQGcz829-VYxXFMgHaE6.jpeg,sheep,horse,0.9507,0.0134,Model nghiêng rõ về horse trong khi nhãn folder là sheep; cần kiểm tra ảnh và nhãn gốc.
+balanced,head-only,correct,e836b1092ef6003ed1584d05fb1d4e9fe777ead218ac104497f5c978a6eab2b0_640.jpg,sheep,sheep,1.0000,1.0000,Đúng theo nhãn folder.
+balanced,head-only,misclassified,OIP-XJc5FGOiarA57Iw1Ct1dKAHaH2.jpeg,spider,butterfly,0.9892,0.0035,Model nghiêng rõ về butterfly trong khi nhãn folder là spider; cần kiểm tra ảnh và nhãn gốc.
+balanced,head-only,misclassified,ea3db80c2af51c22d2524518b7444f92e37fe5d404b0144390f8c47ba6ebb4_640.jpg,spider,butterfly,0.9670,0.0176,Model nghiêng rõ về butterfly trong khi nhãn folder là spider; cần kiểm tra ảnh và nhãn gốc.
+balanced,head-only,misclassified,OIP-ZZoOuYOOpWwIuFxNtxD4VQHaL_.jpeg,spider,chicken,0.9293,0.0128,Model nghiêng rõ về chicken trong khi nhãn folder là spider; cần kiểm tra ảnh và nhãn gốc.
+balanced,head-only,correct,OIP-WwwM9NUAgLw2ze_sglNiXQHaFj.jpeg,spider,spider,1.0000,1.0000,Đúng theo nhãn folder.
+balanced,head-only,misclassified,OIP-uw1eVwUgXCHiBkVA5yU-wwHaFj.jpeg,squirrel,dog,0.9709,0.0083,Model nghiêng rõ về dog trong khi nhãn folder là squirrel; cần kiểm tra ảnh và nhãn gốc.
+balanced,head-only,misclassified,OIP-DcQf4YaC723GXS-XXV9EFwHaFj.jpeg,squirrel,dog,0.8989,0.0708,Model nghiêng rõ về dog trong khi nhãn folder là squirrel; cần kiểm tra ảnh và nhãn gốc.
+balanced,head-only,misclassified,OIP-YlE_6-e4sx9KCCHOZzEQdAHaE4.jpeg,squirrel,sheep,0.8260,0.1035,Model nghiêng rõ về sheep trong khi nhãn folder là squirrel; cần kiểm tra ảnh và nhãn gốc.
+balanced,head-only,correct,OIP-DmiSJDASziluOjgq4eMNQAHaLJ.jpeg,squirrel,squirrel,0.9998,0.9998,Đúng theo nhãn folder.
+balanced,finetune,misclassified,OIP-W02QIs6MTyjGRHRgzY__PAHaE8.jpeg,butterfly,spider,0.9809,0.0024,Model nghiêng rõ về spider trong khi nhãn folder là butterfly; cần kiểm tra ảnh và nhãn gốc.
+balanced,finetune,misclassified,OIP-2xBJvkglxmF91QR2lUWybAHaFD.jpeg,butterfly,spider,0.9584,0.0326,Model nghiêng rõ về spider trong khi nhãn folder là butterfly; cần kiểm tra ảnh và nhãn gốc.
+balanced,finetune,misclassified,OIP-KBL4TH1SUkMfaxNjrORJdQHaEo.jpeg,butterfly,dog,0.9582,0.0067,Model nghiêng rõ về dog trong khi nhãn folder là butterfly; cần kiểm tra ảnh và nhãn gốc.
+balanced,finetune,correct,OIP-SLPdAoSERiv2n4g7PNs4GwHaHa.jpeg,butterfly,butterfly,1.0000,1.0000,Đúng theo nhãn folder.
+balanced,finetune,misclassified,1446.jpeg,cat,dog,0.9992,0.0002,Model nghiêng rõ về dog trong khi nhãn folder là cat; cần kiểm tra ảnh và nhãn gốc.
+balanced,finetune,misclassified,ea36b2062ff5033ed1584d05fb1d4e9fe777ead218ac104497f5c978a7e8b7bc_640.jpg,cat,dog,0.9493,0.0154,Model nghiêng rõ về dog trong khi nhãn folder là cat; cần kiểm tra ảnh và nhãn gốc.
+balanced,finetune,misclassified,1918.jpeg,cat,dog,0.9274,0.0047,Model nghiêng rõ về dog trong khi nhãn folder là cat; cần kiểm tra ảnh và nhãn gốc.
+balanced,finetune,correct,ea37b70f20f6073ed1584d05fb1d4e9fe777ead218ac104497f5c978a7ebb0bb_640.jpg,cat,cat,1.0000,1.0000,Đúng theo nhãn folder.
+balanced,finetune,misclassified,OIP-m8eDCCn8Gd72KJb3fRUY6gHaE8.jpeg,chicken,horse,0.9987,0.0000,Model nghiêng rõ về horse trong khi nhãn folder là chicken; cần kiểm tra ảnh và nhãn gốc.
+balanced,finetune,misclassified,OIP-dR9Iq8V5oJ9r5sN5a6i8XgHaE8.jpeg,chicken,squirrel,0.9842,0.0007,Model nghiêng rõ về squirrel trong khi nhãn folder là chicken; cần kiểm tra ảnh và nhãn gốc.
+balanced,finetune,misclassified,OIP-bLolZT3_pLOPUByKzW30ZgHaFh.jpeg,chicken,squirrel,0.9767,0.0090,Model nghiêng rõ về squirrel trong khi nhãn folder là chicken; cần kiểm tra ảnh và nhãn gốc.
+balanced,finetune,correct,OIP-ef_BUjZxdFTxvYazJTO7jAHaGz.jpeg,chicken,chicken,1.0000,1.0000,Đúng theo nhãn folder.
+balanced,finetune,misclassified,OIP-G725phaTAmA_QdNdnqIWTwHaE8.jpeg,cow,horse,0.9977,0.0014,Model nghiêng rõ về horse trong khi nhãn folder là cow; cần kiểm tra ảnh và nhãn gốc.
+balanced,finetune,misclassified,OIP-orCRUX1Cc4WcGCM26v4sLAHaE9.jpeg,cow,horse,0.9969,0.0003,Model nghiêng rõ về horse trong khi nhãn folder là cow; cần kiểm tra ảnh và nhãn gốc.
+balanced,finetune,misclassified,OIP-9gTFaTmu4tGFmiNPMCrQNAHaCc.jpeg,cow,horse,0.9925,0.0029,Model nghiêng rõ về horse trong khi nhãn folder là cow; cần kiểm tra ảnh và nhãn gốc.
+balanced,finetune,correct,OIP-KKem0-W8pkBQlQgm-3wimwHaE8.jpeg,cow,cow,0.9996,0.9996,Đúng theo nhãn folder.
+balanced,finetune,misclassified,OIP--pLfP_C-rvesSFF1tplovAAAAA.jpeg,dog,cat,0.9988,0.0001,Model nghiêng rõ về cat trong khi nhãn folder là dog; cần kiểm tra ảnh và nhãn gốc.
+balanced,finetune,misclassified,OIP-znXahZn3E2pmOZK_8P6g6wHaGR.jpeg,dog,horse,0.9927,0.0018,Model nghiêng rõ về horse trong khi nhãn folder là dog; cần kiểm tra ảnh và nhãn gốc.
+balanced,finetune,misclassified,OIP-AStxaBfAC3CohKVGtndgcAHaE6.jpeg,dog,horse,0.9926,0.0003,Model nghiêng rõ về horse trong khi nhãn folder là dog; cần kiểm tra ảnh và nhãn gốc.
+balanced,finetune,correct,OIP-ewQTD3SaQ9q4hmPV93Ox8QHaHa.jpeg,dog,dog,1.0000,1.0000,Đúng theo nhãn folder.
+balanced,finetune,misclassified,OIP-Ba16VdaMdGXRR2l3FI2ymgAAAA.jpeg,elephant,cow,0.9370,0.0169,Model nghiêng rõ về cow trong khi nhãn folder là elephant; cần kiểm tra ảnh và nhãn gốc.
+balanced,finetune,misclassified,OIP-_qwRm65Dso_Rwqo7A_Su3AHaFj.jpeg,elephant,sheep,0.9115,0.0407,Model nghiêng rõ về sheep trong khi nhãn folder là elephant; cần kiểm tra ảnh và nhãn gốc.
+balanced,finetune,misclassified,OIP-TXkTRGskrRJzhJBgttQXbgHaHZ.jpeg,elephant,horse,0.8759,0.0394,Model nghiêng rõ về horse trong khi nhãn folder là elephant; cần kiểm tra ảnh và nhãn gốc.
+balanced,finetune,correct,e833b90f2cf4033ed1584d05fb1d4e9fe777ead218ac104497f5c978a4eebdbd_640.jpg,elephant,elephant,1.0000,1.0000,Đúng theo nhãn folder.
+balanced,finetune,misclassified,OIP-iw62la8sr4888-V-S0J1vwHaFc.jpeg,horse,sheep,0.9812,0.0003,Model nghiêng rõ về sheep trong khi nhãn folder là horse; cần kiểm tra ảnh và nhãn gốc.
+balanced,finetune,misclassified,OIP-UhtCnrQV7_a9HzgsJXzcAgHaFj.jpeg,horse,cow,0.9699,0.0119,Model nghiêng rõ về cow trong khi nhãn folder là horse; cần kiểm tra ảnh và nhãn gốc.
+balanced,finetune,misclassified,OIP-TusijGzZKz-ia30JF7T-hAHaE6.jpeg,horse,cow,0.9651,0.0168,Model nghiêng rõ về cow trong khi nhãn folder là horse; cần kiểm tra ảnh và nhãn gốc.
+balanced,finetune,correct,OIP-25U_nhQjRxrZFcMbKxwL_QHaF-.jpeg,horse,horse,0.9999,0.9999,Đúng theo nhãn folder.
+balanced,finetune,misclassified,OIP-jIkReVxQGcz829-VYxXFMgHaE6.jpeg,sheep,horse,0.9773,0.0025,Model nghiêng rõ về horse trong khi nhãn folder là sheep; cần kiểm tra ảnh và nhãn gốc.
+balanced,finetune,misclassified,OIP-PxFXij5QON7uluG1XtcM_wHaE8.jpeg,sheep,horse,0.9735,0.0022,Model nghiêng rõ về horse trong khi nhãn folder là sheep; cần kiểm tra ảnh và nhãn gốc.
+balanced,finetune,misclassified,eb37b00e2cf5043ed1584d05fb1d4e9fe777ead218ac104497f5c978a6eab2b0_640.jpg,sheep,elephant,0.9619,0.0303,Model nghiêng rõ về elephant trong khi nhãn folder là sheep; cần kiểm tra ảnh và nhãn gốc.
+balanced,finetune,correct,OIP-54kyuXl684VpO9Fmpe63kgHaFj.jpeg,sheep,sheep,1.0000,1.0000,Đúng theo nhãn folder.
+balanced,finetune,misclassified,OIP-g7pLEYp8WdZvjMsWcaAriQAAAA.jpeg,spider,horse,0.9819,0.0026,Model nghiêng rõ về horse trong khi nhãn folder là spider; cần kiểm tra ảnh và nhãn gốc.
+balanced,finetune,misclassified,OIP-g9xrk_d6a0tUdh_pdz0gcQHaFj.jpeg,spider,butterfly,0.9711,0.0248,Model nghiêng rõ về butterfly trong khi nhãn folder là spider; cần kiểm tra ảnh và nhãn gốc.
+balanced,finetune,misclassified,OIP-XJc5FGOiarA57Iw1Ct1dKAHaH2.jpeg,spider,butterfly,0.9680,0.0176,Model nghiêng rõ về butterfly trong khi nhãn folder là spider; cần kiểm tra ảnh và nhãn gốc.
+balanced,finetune,correct,OIP-rdNByNhlIhM2V2zH0N0aWwAAAA.jpeg,spider,spider,1.0000,1.0000,Đúng theo nhãn folder.
+balanced,finetune,misclassified,OIP-uw1eVwUgXCHiBkVA5yU-wwHaFj.jpeg,squirrel,dog,0.9947,0.0013,Model nghiêng rõ về dog trong khi nhãn folder là squirrel; cần kiểm tra ảnh và nhãn gốc.
+balanced,finetune,misclassified,OIP-vTHXgESFUqpx-1KPo6DORwHaE9.jpeg,squirrel,chicken,0.9409,0.0179,Model nghiêng rõ về chicken trong khi nhãn folder là squirrel; cần kiểm tra ảnh và nhãn gốc.
+balanced,finetune,misclassified,OIP-DcQf4YaC723GXS-XXV9EFwHaFj.jpeg,squirrel,dog,0.9212,0.0454,Model nghiêng rõ về dog trong khi nhãn folder là squirrel; cần kiểm tra ảnh và nhãn gốc.
+balanced,finetune,correct,OIP-AYMLW3fyj5-x6KHEjvCSoAHaEJ.jpeg,squirrel,squirrel,1.0000,1.0000,Đúng theo nhãn folder.
