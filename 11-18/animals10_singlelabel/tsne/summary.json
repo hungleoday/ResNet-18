@@ -1,0 +1,50 @@
+{
+  "source_split": "shared holdout test",
+  "stratified_sample_per_class": 150,
+  "sample_size": 1500,
+  "classes": [
+    "butterfly",
+    "cat",
+    "chicken",
+    "cow",
+    "dog",
+    "elephant",
+    "horse",
+    "sheep",
+    "spider",
+    "squirrel"
+  ],
+  "seed": 42,
+  "perplexity": 30.0,
+  "iterations": 1000,
+  "feature_representation": "512-dimensional ResNet-18 avgpool output before fc",
+  "embedding_method": "sklearn.manifold.TSNE, fitted independently for each checkpoint",
+  "device": "cpu",
+  "panels": [
+    {
+      "scenario": "balanced",
+      "mode": "head-only",
+      "sample_accuracy": 0.9286666666666666,
+      "sample_macro_f1": 0.9284357033773393
+    },
+    {
+      "scenario": "balanced",
+      "mode": "finetune",
+      "sample_accuracy": 0.912,
+      "sample_macro_f1": 0.9113862407687948
+    },
+    {
+      "scenario": "unbalanced",
+      "mode": "head-only",
+      "sample_accuracy": 0.894,
+      "sample_macro_f1": 0.8937383093607076
+    },
+    {
+      "scenario": "unbalanced",
+      "mode": "finetune",
+      "sample_accuracy": 0.8846666666666667,
+      "sample_macro_f1": 0.8834188855947808
+    }
+  ],
+  "caveat": "Each panel has an independently fitted t-SNE coordinate system; compare class mixing and separation patterns, not absolute axes or inter-panel distances."
+}

@@ -179,6 +179,36 @@ The plots show train loss and validation loss alongside validation Accuracy and 
 
 ![Per-class test F1 comparison](animals10_singlelabel/per_class_f1_test.png)
 
+### 6.6 t-SNE Visualization
+
+To inspect the learned feature space, the saved checkpoints are reloaded and each test image is passed through ResNet-18 up to the global average pooling layer. This produces one 512-dimensional feature vector before the final `fc` classifier. No model is retrained.
+
+A reproducible, stratified sample of 150 images per class (1,500 total) is drawn from the shared holdout test set. The same sampled images are used for all four checkpoints. `sklearn.manifold.TSNE` reduces each checkpoint's feature vectors to two dimensions (`perplexity=30`, `init=pca`, `learning_rate=auto`, 1,000 iterations, seed 42).
+
+![Four-panel t-SNE visualization of Animals-10 features](animals10_singlelabel/tsne/tsne_feature_space.png)
+
+Point colors show the folder-derived ground-truth class. Black `×` markers show samples misclassified by that panel's model. The sample Accuracy and Macro-F1 shown in panel titles are calculated on these 1,500 images and are not the full 25,429-image test metrics reported above.
+
+| Checkpoint | Sample Accuracy | Sample Macro-F1 |
+|:---|---:|---:|
+| Balanced · Head-only | 0.9287 | 0.9284 |
+| Balanced · Fine-tune | 0.9120 | 0.9114 |
+| Unbalanced · Head-only | 0.8940 | 0.8937 |
+| Unbalanced · Fine-tune | 0.8847 | 0.8834 |
+
+The plot is a qualitative view of class grouping and overlap. Each t-SNE panel is fitted independently, so the axes can rotate or scale differently; compare within-panel grouping patterns and do not interpret absolute coordinates or distances between panels as directly comparable measurements.
+
+The analysis code is [`visualize_tsne_animals10.py`](visualize_tsne_animals10.py). To regenerate the plot from the existing checkpoints, run this from the repository root:
+
+```powershell
+python .\11-18\visualize_tsne_animals10.py `
+  --split-root ".\11-18\animals10_splits" `
+  --results-dir ".\11-18\animals10_singlelabel" `
+  --per-class 150 --seed 42 --perplexity 30 --iterations 1000 --batch-size 16 --device cpu
+```
+
+Outputs are written to `animals10_singlelabel/tsne/`: `tsne_feature_space.png` and `.svg` contain the plot, `embeddings.csv` contains coordinates and predictions for every sample/checkpoint, `sample_manifest.csv` records the shared sample, and `summary.json` stores the parameters and sample metrics.
+
 ## VII. Example Predictions and Error Review
 
 The three examples below come from the Balanced + Head-only holdout-test predictions. Class labels are the labels inherited from the image folders. In this single-label multiclass task, every wrong prediction is both a false negative for the actual folder class and a false positive for the predicted class.

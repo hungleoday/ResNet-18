@@ -114,3 +114,11 @@ VOC2012/
 /11-18/animals10_singlelabel/qualitative_images/*
 !/11-18/animals10_singlelabel/qualitative_images/*.jpg
 !/11-18/animals10_singlelabel/qualitative_images/*.jpeg
+!/11-18/visualize_tsne_animals10.py
+!/11-18/animals10_singlelabel/tsne/
+/11-18/animals10_singlelabel/tsne/*
+!/11-18/animals10_singlelabel/tsne/tsne_feature_space.png
+!/11-18/animals10_singlelabel/tsne/tsne_feature_space.svg
+!/11-18/animals10_singlelabel/tsne/embeddings.csv
+!/11-18/animals10_singlelabel/tsne/sample_manifest.csv
+!/11-18/animals10_singlelabel/tsne/summary.json
