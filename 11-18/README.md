@@ -315,19 +315,17 @@ The treatment changes each class's contribution to the training loss; it does no
 
 ### Class weights and loss
 
-Let `n_c` be the number of training examples in class `c`, `K=10`, and `γ=0.5`. The smoothed inverse-frequency weights are normalized so their arithmetic mean across classes is one:
+Let $n_c$ be the number of training examples in class $c$, $K=10$, and $γ=0.5$. The smoothed inverse-frequency weights are normalized so their arithmetic mean across classes is one:
 
-\[
-w_c = \frac{n_c^{-\gamma}}{\frac{1}{K}\sum_{j=1}^{K} n_j^{-\gamma}}, \qquad \gamma=0.5.
-\]
 
-For a minibatch `B`, PyTorch's weighted mean cross-entropy is:
+$$w_c = \frac{n_c^{-\gamma}}{\frac{1}{K}\sum_{j=1}^{K} n_j^{-\gamma}}, \qquad \gamma=0.5$$
 
-\[
-\mathcal{L}_{weighted} = -\frac{\sum_{i\in B} w_{y_i}\log p_{i,y_i}}{\sum_{i\in B}w_{y_i}},
-\]
+For a minibatch $B$, PyTorch's weighted mean cross-entropy is:
 
-where `y_i` is the folder-derived label and `p_{i,y_i}` is the predicted probability of that label. The square-root inverse frequency is a less aggressive alternative to full inverse frequency, limiting the effect of the small training set's largest class-count ratios.
+
+$$\mathcal{L}_{weighted} = -\frac{\sum_{i\in B} w_{y_i}\log p_{i,y_i}}{\sum_{i\in B}w_{y_i}},\$$
+
+where $y_i$ is the folder-derived label and $p_{i,y_i}$ is the predicted probability of that label. The square-root inverse frequency is a less aggressive alternative to full inverse frequency, limiting the effect of the small training set's largest class-count ratios.
 
 | Class | Unbalanced train images | Normalized weight |
 |:---|---:|---:|
@@ -342,7 +340,7 @@ where `y_i` is the folder-derived label and `p_{i,y_i}` is the predicted probabi
 | spider | 48 | 0.6817 |
 | squirrel | 19 | 1.0836 |
 
-The checkpoint for each weighted run is selected by the **lowest standard, unweighted validation cross-entropy**, matching the baseline selection rule. Weighted cross-entropy is used only for training updates; validation/test losses and all classification metrics are computed with the ordinary, unweighted definitions.
+The checkpoint for each weighted run is selected by the lowest standard, unweighted validation cross-entropy, matching the baseline selection rule. Weighted cross-entropy is used only for training updates; validation/test losses and all classification metrics are computed with the ordinary, unweighted definitions.
 
 ### Validation and holdout-test comparison
 
