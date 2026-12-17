@@ -1,17 +1,9 @@
-"""Create t-SNE plots from trained Animals-10 ResNet-18 checkpoints.
-
-The script samples the same stratified subset of the shared holdout test set
-for all six experiments and compares two representations: pooled 512-D features
-before `fc` and the 10-D logits after `fc`. It does not train or alter models.
-"""
 from __future__ import annotations
-
 import argparse
 import csv
 import json
 import random
 from pathlib import Path
-
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt

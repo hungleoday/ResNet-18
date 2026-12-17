@@ -128,7 +128,7 @@ Per-class one-vs-rest accuracy is also included in the detailed CSV. For each cl
 | Balanced | Fine-tuning | Validation | 100 | 0.9400 | 0.9470 | 0.9400 | 0.9402 | 0.9402 | 0.2258 |
 | Unbalanced | Head-only | Validation | 100 | 0.9400 | 0.9467 | 0.9400 | 0.9402 | 0.9402 | 0.2555 |
 | Unbalanced | Fine-tuning | Validation | 100 | 0.9400 | 0.9465 | 0.9400 | 0.9384 | 0.9384 | 0.2395 |
-| **Balanced** | **Head-only** | **Holdout test** | **25,429** | **0.9312** | **0.9187** | **0.9328** | **0.9252** | **0.9314** | **0.2501** |
+| Balanced | Head-only | Holdout test | 25,429 | 0.9312 | 0.9187 | 0.9328 | 0.9252 | 0.9314 | 0.2501 |
 | Balanced | Fine-tuning | Holdout test | 25,429 | 0.9151 | 0.8994 | 0.9122 | 0.9040 | 0.9155 | 0.2674 |
 | Unbalanced | Head-only | Holdout test | 25,429 | 0.9238 | 0.9291 | 0.9065 | 0.9126 | 0.9241 | 0.2611 |
 | Unbalanced | Fine-tuning | Holdout test | 25,429 | 0.9123 | 0.9051 | 0.8932 | 0.8968 | 0.9109 | 0.2756 |
@@ -144,7 +144,7 @@ Per-class one-vs-rest accuracy is also included in the detailed CSV. For each cl
 
 ### 6.3 Per-Class Test Metrics: Best Run
 
-The following table shows the per-class results for **Balanced + Head-only**, the best run by holdout-test Macro-F1. The complete per-class metrics for all four runs and both evaluation sets are available in [`animals10_singlelabel/per_class_metrics.csv`](animals10_singlelabel/per_class_metrics.csv).
+The following table shows the per-class results for Balanced + Head-only, the best run by holdout-test Macro-F1. The complete per-class metrics for all four runs and both evaluation sets are available in [`animals10_singlelabel/per_class_metrics.csv`](animals10_singlelabel/per_class_metrics.csv).
 
 | Class | Image | OVR Accuracy | Precision | Recall | F1 |
 |:---|---:|---:|---:|---:|---:|
@@ -183,8 +183,8 @@ The plots show train loss and validation loss alongside validation Accuracy and 
 
 To compare the representation learned by ResNet-18 with the final class scores, the same six trained checkpoints are evaluated on one shared stratified sample of 150 holdout-test images per class (1,500 total). No model is retrained. For every image, the script extracts two representations:
 
-1. **Before the final `fc` classifier:** the 512-dimensional vector produced by global average pooling after `layer4`. This is the learned feature vector that the classification head receives.
-2. **After the final `fc` classifier:** the 10-dimensional class-logit vector. This shows how the head maps the learned features into class scores.
+1. Before the final `fc` classifier: the 512-dimensional vector produced by global average pooling after `layer4`. This is the learned feature vector that the classification head receives.
+2. After the final `fc` classifier: the 10-dimensional class-logit vector. This shows how the head maps the learned features into class scores.
 
 Each representation is reduced independently to two dimensions with `sklearn.manifold.TSNE` (`perplexity=30`, `init=pca`, `learning_rate=auto`, 1,000 iterations, seed 42). Each image is colored by its folder-derived true label; black `×` markers indicate a wrong top-1 prediction. The second plot is the classifier's 10 logits, not another trainable layer. The plots help inspect class separation, while the listed metrics remain the quantitative check of classification quality.
 
@@ -231,9 +231,9 @@ The three examples below come from the Balanced + Head-only holdout-test predict
 
 ### What the examples show
 
-- **Correct classification:** the butterfly is clearly visible and the model predicts the folder label correctly with a high score.
-- **Possible source-label error:** the image stored in the `cat` folder visibly appears to show a dog. The model predicts `dog` with confidence `0.9964`. This looks like a possible mislabeled source image, so it should be checked against the original dataset before counting it as a genuine model error on a cat.
-- **Low-confidence class confusion:** the image stored in the `spider` folder is predicted as `butterfly`. The predicted-class score is `0.5002`, while the spider score is `0.4311`, a difference of `0.0691`. This is a borderline example based on the model's class scores. Multiclass softmax does not use a binary `0.5` decision threshold; `0.5002` is reported as the top-class probability, not as a threshold test.
+- Correct classification: the butterfly is clearly visible and the model predicts the folder label correctly with a high score.
+- Possible source-label error: the image stored in the `cat` folder visibly appears to show a dog. The model predicts `dog` with confidence `0.9964`. This looks like a possible mislabeled source image, so it should be checked against the original dataset before counting it as a genuine model error on a cat.
+- Low-confidence class confusion: the image stored in the `spider` folder is predicted as `butterfly`. The predicted-class score is `0.5002`, while the spider score is `0.4311`, a difference of `0.0691`. This is a borderline example based on the model's class scores. Multiclass softmax does not use a binary `0.5` decision threshold; `0.5002` is reported as the top-class probability, not as a threshold test.
 
 These image reviews are observations, not explanations of the model's internal reasoning. Folder labels can be noisy, and some photos can contain multiple animals. Inspect the original image and label before drawing conclusions about a particular error.
 
@@ -365,9 +365,9 @@ Complete machine-readable tables are available in [`comparison_three_conditions.
 
 ### What changed, and what did not
 
-For **Head-only**, class weighting raised holdout-test Macro-F1 from `0.9126` to `0.9233` and Macro Recall from `0.9065` to `0.9198`, while Accuracy rose from `0.9238` to `0.9317`. Sheep Recall improved from `0.6642` to `0.7620`, and cat Recall from `0.8771` to `0.8970`. The weighted result approached the Balanced + CE Head-only Macro-F1 (`0.9252`), but it did not match the balanced model's sheep Recall (`0.9232`).
+For Head-only, class weighting raised holdout-test Macro-F1 from `0.9126` to `0.9233` and Macro Recall from `0.9065` to `0.9198`, while Accuracy rose from `0.9238` to `0.9317`. Sheep Recall improved from `0.6642` to `0.7620`, and cat Recall from `0.8771` to `0.8970`. The weighted result approached the Balanced + CE Head-only Macro-F1 (`0.9252`), but it did not match the balanced model's sheep Recall (`0.9232`).
 
-For **Fine-tune**, the result was mixed: Macro-F1 changed from `0.8968` to `0.8942`, Accuracy from `0.9123` to `0.9111`, while cow Recall improved from `0.834` to `0.857`. Sheep Recall fell from `0.646` to `0.609`. Thus, this run does not show that class weighting helps every class or every training strategy; the result depends on how the reweighted gradients interact with the optimizer and the small sample.
+For Fine-tune, the result was mixed: Macro-F1 changed from `0.8968` to `0.8942`, Accuracy from `0.9123` to `0.9111`, while cow Recall improved from `0.834` to `0.857`. Sheep Recall fell from `0.646` to `0.609`. Thus, this run does not show that class weighting helps every class or every training strategy; the result depends on how the reweighted gradients interact with the optimizer and the small sample.
 
 ![Per-class holdout-test recall for all three training conditions and both strategies](animals10_singlelabel/per_class_recall_three_conditions.png)
 

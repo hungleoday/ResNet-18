@@ -1,20 +1,10 @@
-"""Train class-weighted cross-entropy models on the unbalanced Animals-10 split only.
-
-The script reuses the fixed split and existing baseline outputs. It trains the
-unbalanced/head-only and unbalanced/fine-tune configurations, evaluates both
-on the shared validation and holdout-test sets, and exports a three-condition
-comparison against Balanced+CE and Unbalanced+CE. It never trains a balanced
-model or overwrites the original baseline checkpoints.
-"""
 from __future__ import annotations
-
 import argparse
 import csv
 import json
 import math
 import os
 from pathlib import Path
-
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt

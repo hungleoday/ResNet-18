@@ -1,13 +1,4 @@
-"""Prepare Animals-10 split folders and compare ResNet-18 training strategies.
-
-The script creates one shared 100-image validation set, a balanced 650-image
-training pool, and one shared holdout set. It then trains/evaluates four models:
-balanced/head-only, balanced/finetune, unbalanced/head-only, unbalanced/finetune.
-Split image files are hard links to raw-img so the original dataset is preserved.
-"""
-
 from __future__ import annotations
-
 import argparse
 import csv
 import html
@@ -17,7 +8,6 @@ import random
 import re
 import shutil
 from pathlib import Path
-
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -27,8 +17,6 @@ from PIL import Image
 from torch import nn
 from torch.utils.data import DataLoader, Dataset
 from torchvision import models, transforms
-
-
 CLASSES_EXPECTED = {
     "butterfly", "cat", "chicken", "cow", "dog",
     "elephant", "horse", "sheep", "spider", "squirrel",
@@ -37,9 +25,6 @@ IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png"}
 VAL_PER_CLASS = 10
 POOL_PER_CLASS = 65
 BALANCED_TRAIN_PER_CLASS = 30
-# The screenshot's example fixes dog=65, cow=55, cat=10, sheep=10.
-# The remaining 160 samples are allocated across the other six classes in
-# proportion to their raw folder counts using the largest-remainder method.
 UNBALANCED_QUOTAS = {
     "butterfly": 21,
     "cat": 10,
@@ -53,22 +38,17 @@ UNBALANCED_QUOTAS = {
     "squirrel": 19,
 }
 
-
 def seed_everything(seed: int) -> None:
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
     if torch.cuda.is_available():
         torch.cuda.manual_seed_all(seed)
-
-
 def list_images(class_dir: Path) -> list[Path]:
     return sorted(
         (p for p in class_dir.iterdir() if p.is_file() and p.suffix.lower() in IMAGE_EXTENSIONS),
         key=lambda p: p.name.lower(),
     )
-
-
 def discover_classes(raw_root: Path) -> list[str]:
     if not raw_root.is_dir():
         raise FileNotFoundError(f"Could not find raw-img folder: {raw_root}")
@@ -79,13 +59,9 @@ def discover_classes(raw_root: Path) -> list[str]:
             f"Expected {sorted(CLASSES_EXPECTED)}, found {classes}."
         )
     return classes
-
-
 def make_class_dirs(root: Path, classes: list[str]) -> None:
     for class_name in classes:
         (root / class_name).mkdir(parents=True, exist_ok=True)
-
-
 def hardlink_images(images: list[Path], destination: Path) -> None:
     destination.mkdir(parents=True, exist_ok=True)
     for image_path in images:
@@ -93,8 +69,6 @@ def hardlink_images(images: list[Path], destination: Path) -> None:
         if target.exists():
             raise FileExistsError(f"Duplicate filename within class split: {target}")
         os.link(image_path, target)
-
-
 def create_split_folders(raw_root: Path, split_root: Path, seed: int) -> dict:
     """Create the requested folder datasets without moving raw-img originals."""
     if split_root.exists():
@@ -109,7 +83,6 @@ def create_split_folders(raw_root: Path, split_root: Path, seed: int) -> dict:
             raise ValueError(f"Existing split uses seed {summary.get('seed')}; requested seed {seed}.")
         print(f"Reusing existing split folders: {split_root}")
         return summary
-
     classes = discover_classes(raw_root)
     source_by_class = {name: list_images(raw_root / name) for name in classes}
     source_counts = {name: len(paths) for name, paths in source_by_class.items()}
@@ -120,7 +93,6 @@ def create_split_folders(raw_root: Path, split_root: Path, seed: int) -> dict:
         raise ValueError("Unbalanced training quotas must cover all classes and sum to 300.")
     if any(q < 0 or q > POOL_PER_CLASS for q in UNBALANCED_QUOTAS.values()):
         raise ValueError("Each unbalanced class quota must be between 0 and 65.")
-
     stage = split_root.with_name(f".{split_root.name}.building")
     if stage.exists():
         raise FileExistsError(f"Temporary split folder already exists: {stage}")
@@ -136,8 +108,6 @@ def create_split_folders(raw_root: Path, split_root: Path, seed: int) -> dict:
             validation[class_name] = images[:VAL_PER_CLASS]
             pool[class_name] = images[VAL_PER_CLASS:VAL_PER_CLASS + POOL_PER_CLASS]
             test[class_name] = images[VAL_PER_CLASS + POOL_PER_CLASS:]
-
-        # The shared training pool and its unused remainder are kept for auditing.
         for class_name in classes:
             hardlink_images(pool[class_name], stage / "train_pool" / class_name)
 
@@ -318,8 +288,6 @@ def count_metrics(probabilities: np.ndarray, targets: np.ndarray, classes: list[
             "tp": int(tp[idx]),
         }
     return metrics, predictions
-
-
 @torch.no_grad()
 def evaluate(model: nn.Module, loader: DataLoader, device: torch.device, classes: list[str]) -> tuple[dict, np.ndarray, np.ndarray, list[str], list[str]]:
     model.eval()
@@ -443,7 +411,6 @@ def train_one_model(scenario: str, mode: str, split_root: Path, output_dir: Path
             if wait >= args.patience:
                 print(f"[{scenario}/{mode}] early stop after epoch {epoch} (patience={args.patience})", flush=True)
                 break
-
     checkpoint = torch.load(model_dir / "best.pt", map_location="cpu", weights_only=False)
     model.load_state_dict(checkpoint["model_state_dict"])
     model.to(device).eval()
@@ -951,7 +918,6 @@ def main() -> None:
                                                  records_store[scenario]["test"], score_store[scenario]["test"])
         print(f"Created {scenario} visual reports ({examples_count} selected test examples).", flush=True)
     plot_test_class_f1(args.output_dir, classes, all_metrics)
-
     portable_results = []
     for result in results:
         item = dict(result)
@@ -977,7 +943,6 @@ def main() -> None:
         "training_results": portable_results,
         "metrics": all_metrics,
     }
-    # Keep absolute local data paths out of the summary shared with GitHub.
     config["split_summary"].pop("raw_root", None)
     config["split_summary"].pop("split_root", None)
     (args.output_dir / "summary.json").write_text(json.dumps(config, indent=2), encoding="utf-8")
