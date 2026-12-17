@@ -1,8 +1,8 @@
 """Create t-SNE plots from trained Animals-10 ResNet-18 checkpoints.
 
 The script samples the same stratified subset of the shared holdout test set
-for all four experiments, extracts the 512-D representation before `fc`, and
-fits one t-SNE embedding per checkpoint. It does not train or alter models.
+for all six experiments and compares two representations: pooled 512-D features
+before `fc` and the 10-D logits after `fc`. It does not train or alter models.
 """
 from __future__ import annotations
 
@@ -31,7 +31,7 @@ CLASSES = [
     "elephant", "horse", "sheep", "spider", "squirrel",
 ]
 MODES = ["head-only", "finetune"]
-SCENARIOS = ["balanced", "unbalanced"]
+SCENARIOS = ["balanced", "unbalanced", "unbalanced_weighted"]
 BASE_DIR = Path(__file__).resolve().parent
 
 
@@ -92,7 +92,7 @@ def make_model(checkpoint_path: Path, device: torch.device) -> nn.Module:
 
 @torch.inference_mode()
 def get_features(model: nn.Module, loader: DataLoader, device: torch.device):
-    features, labels, predictions, confidences = [], [], [], []
+    features, logits_list, labels, predictions, confidences = [], [], [], [], []
     for images, targets in loader:
         images = images.to(device)
         x = model.conv1(images)
@@ -108,11 +108,13 @@ def get_features(model: nn.Module, loader: DataLoader, device: torch.device):
         probabilities = torch.softmax(logits, dim=1)
         conf, pred = probabilities.max(dim=1)
         features.append(x.cpu().numpy())
+        logits_list.append(logits.cpu().numpy())
         labels.append(targets.numpy())
         predictions.append(pred.cpu().numpy())
         confidences.append(conf.cpu().numpy())
     return (
         np.concatenate(features),
+        np.concatenate(logits_list),
         np.concatenate(labels),
         np.concatenate(predictions),
         np.concatenate(confidences),
@@ -163,7 +165,7 @@ def main() -> None:
         writer.writeheader()
         writer.writerows(sample)
 
-    panel_results = []
+    panel_results = {"pre_fc_512d": [], "post_fc_logits_10d": []}
     embedding_rows = []
     for scenario in SCENARIOS:
         for mode in MODES:
@@ -173,18 +175,20 @@ def main() -> None:
                 raise FileNotFoundError(f"Missing checkpoint: {checkpoint_path}")
             print(f"Extracting features: {scenario}/{mode} on {device} ({len(sample)} images)", flush=True)
             model = make_model(checkpoint_path, device)
-            features, labels, predictions, confidences = get_features(model, loader, device)
+            features, logits, labels, predictions, confidences = get_features(model, loader, device)
             del model
-            coords = reduce_tsne(features, args.seed, args.perplexity, args.iterations)
             accuracy = float(accuracy_score(labels, predictions))
             macro_f1 = float(f1_score(labels, predictions, labels=np.arange(len(CLASSES)), average="macro", zero_division=0))
-            panel_results.append({
-                "scenario": scenario, "mode": mode, "coordinates": coords,
-                "labels": labels, "predictions": predictions, "accuracy": accuracy,
-                "macro_f1": macro_f1,
-            })
-            for idx, row in enumerate(sample):
-                embedding_rows.append({
+            for representation, values in (("pre_fc_512d", features), ("post_fc_logits_10d", logits)):
+                coords = reduce_tsne(values, args.seed, args.perplexity, args.iterations)
+                panel_results[representation].append({
+                    "scenario": scenario, "mode": mode, "coordinates": coords,
+                    "labels": labels, "predictions": predictions, "accuracy": accuracy,
+                    "macro_f1": macro_f1,
+                })
+                for idx, row in enumerate(sample):
+                    embedding_rows.append({
+                    "representation": representation,
                     "scenario": scenario,
                     "mode": mode,
                     "image_name": row["image_name"],
@@ -195,45 +199,50 @@ def main() -> None:
                     "correct": int(labels[idx] == predictions[idx]),
                     "tsne_x": f"{coords[idx, 0]:.8f}",
                     "tsne_y": f"{coords[idx, 1]:.8f}",
-                })
-            print(f"  sample accuracy={accuracy:.4f}, macro_f1={macro_f1:.4f}", flush=True)
+                    })
+            print(f"  pre-fc 512-D and post-fc logits t-SNE; sample accuracy={accuracy:.4f}, macro_f1={macro_f1:.4f}", flush=True)
 
     output_csv = output_dir / "embeddings.csv"
-    fieldnames = ["scenario", "mode", "image_name", "relative_path", "actual_class", "predicted_class", "predicted_confidence", "correct", "tsne_x", "tsne_y"]
+    fieldnames = ["representation", "scenario", "mode", "image_name", "relative_path", "actual_class", "predicted_class", "predicted_confidence", "correct", "tsne_x", "tsne_y"]
     with output_csv.open("w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=fieldnames)
         writer.writeheader()
         writer.writerows(embedding_rows)
 
     colors = plt.get_cmap("tab10", len(CLASSES))
-    fig, axes = plt.subplots(2, 2, figsize=(15, 13))
-    for ax, result in zip(axes.flat, panel_results):
-        coords = result["coordinates"]
-        labels = result["labels"]
-        predictions = result["predictions"]
-        for class_idx, class_name in enumerate(CLASSES):
-            mask = labels == class_idx
-            ax.scatter(coords[mask, 0], coords[mask, 1], s=13, alpha=0.72,
-                       color=colors(class_idx), linewidths=0, rasterized=True)
-        errors = labels != predictions
-        ax.scatter(coords[errors, 0], coords[errors, 1], s=30, marker="x",
-                   color="#111111", linewidths=0.75, alpha=0.85, rasterized=True)
-        ax.set_title(f"{result['scenario'].title()} · {result['mode']}\nSample accuracy={result['accuracy']:.3f} · Macro-F1={result['macro_f1']:.3f}")
-        ax.set_xlabel("t-SNE 1")
-        ax.set_ylabel("t-SNE 2")
-        ax.set_xticks([])
-        ax.set_yticks([])
-        ax.grid(alpha=0.12)
-    legend = [Line2D([0], [0], marker="o", color="w", label=name,
-                     markerfacecolor=colors(i), markersize=8) for i, name in enumerate(CLASSES)]
-    legend.append(Line2D([0], [0], marker="x", color="#111111", label="Misclassified",
-                         linestyle="None", markersize=8))
-    fig.legend(handles=legend, loc="lower center", ncol=6, frameon=False, bbox_to_anchor=(0.5, 0.015), fontsize=10)
-    fig.suptitle("Animals-10 ResNet-18 · t-SNE of 512-D pre-classifier features\nColors show true labels; black × marks an incorrect prediction", fontsize=15, y=0.985)
-    fig.subplots_adjust(bottom=0.14, top=0.91, hspace=0.25, wspace=0.10)
-    fig.savefig(output_dir / "tsne_feature_space.png", dpi=220, bbox_inches="tight")
-    fig.savefig(output_dir / "tsne_feature_space.svg", bbox_inches="tight")
-    plt.close(fig)
+    for representation, panel_set, filename, title in (
+        ("pre_fc_512d", panel_results["pre_fc_512d"], "tsne_feature_space.png", "512-D pooled features before the final classifier"),
+        ("post_fc_logits_10d", panel_results["post_fc_logits_10d"], "tsne_logits_space.png", "10-D logits after the final classifier"),
+    ):
+        fig, axes = plt.subplots(3, 2, figsize=(15, 20))
+        for ax, result in zip(axes.flat, panel_set):
+            coords = result["coordinates"]
+            labels = result["labels"]
+            predictions = result["predictions"]
+            for class_idx, class_name in enumerate(CLASSES):
+                mask = labels == class_idx
+                ax.scatter(coords[mask, 0], coords[mask, 1], s=10, alpha=0.66,
+                           color=colors(class_idx), linewidths=0, rasterized=True)
+            errors = labels != predictions
+            ax.scatter(coords[errors, 0], coords[errors, 1], s=25, marker="x",
+                       color="#111111", linewidths=0.65, alpha=0.82, rasterized=True)
+            display_scenario = "Unbalanced · Weighted CE" if result["scenario"] == "unbalanced_weighted" else result["scenario"].title()
+            ax.set_title(f"{display_scenario} · {result['mode']}\nAcc={result['accuracy']:.3f} · Macro-F1={result['macro_f1']:.3f}", fontsize=10, pad=8)
+            ax.set_xlabel("t-SNE 1")
+            ax.set_ylabel("t-SNE 2")
+            ax.set_xticks([])
+            ax.set_yticks([])
+        legend = [Line2D([0], [0], marker="o", color="w", label=name,
+                         markerfacecolor=colors(i), markersize=7) for i, name in enumerate(CLASSES)]
+        legend.append(Line2D([0], [0], marker="x", color="#111111", label="Misclassified",
+                             linestyle="None", markersize=7))
+        fig.suptitle(f"Animals-10 ResNet-18 · t-SNE\n{title}", fontsize=15, y=0.985)
+        fig.legend(handles=legend, loc="lower center", ncol=6, frameon=False, bbox_to_anchor=(0.5, 0.018), fontsize=9)
+        fig.subplots_adjust(left=0.06, right=0.98, top=0.92, bottom=0.075, hspace=0.38, wspace=0.12)
+        fig.savefig(output_dir / filename, dpi=220, bbox_inches="tight")
+        if representation == "pre_fc_512d":
+            fig.savefig(output_dir / "tsne_feature_space.svg", bbox_inches="tight")
+        plt.close(fig)
 
     summary = {
         "source_split": "shared holdout test",
@@ -243,12 +252,16 @@ def main() -> None:
         "seed": args.seed,
         "perplexity": args.perplexity,
         "iterations": args.iterations,
-        "feature_representation": "512-dimensional ResNet-18 avgpool output before fc",
-        "embedding_method": "sklearn.manifold.TSNE, fitted independently for each checkpoint",
+        "representations": {
+            "pre_fc_512d": "512-dimensional ResNet-18 avgpool features immediately before fc",
+            "post_fc_logits_10d": "10-dimensional class logits immediately after the final fc",
+        },
+        "embedding_method": "sklearn.manifold.TSNE, fitted independently for each checkpoint and representation",
         "device": str(device),
         "panels": [
-            {"scenario": item["scenario"], "mode": item["mode"], "sample_accuracy": item["accuracy"], "sample_macro_f1": item["macro_f1"]}
-            for item in panel_results
+            {"representation": representation, "scenario": item["scenario"], "mode": item["mode"],
+             "sample_accuracy": item["accuracy"], "sample_macro_f1": item["macro_f1"]}
+            for representation, items in panel_results.items() for item in items
         ],
         "caveat": "Each panel has an independently fitted t-SNE coordinate system; compare class mixing and separation patterns, not absolute axes or inter-panel distances.",
     }

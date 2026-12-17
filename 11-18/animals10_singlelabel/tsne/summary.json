@@ -17,33 +17,96 @@
   "seed": 42,
   "perplexity": 30.0,
   "iterations": 1000,
-  "feature_representation": "512-dimensional ResNet-18 avgpool output before fc",
-  "embedding_method": "sklearn.manifold.TSNE, fitted independently for each checkpoint",
+  "representations": {
+    "pre_fc_512d": "512-dimensional ResNet-18 avgpool features immediately before fc",
+    "post_fc_logits_10d": "10-dimensional class logits immediately after the final fc"
+  },
+  "embedding_method": "sklearn.manifold.TSNE, fitted independently for each checkpoint and representation",
   "device": "cpu",
   "panels": [
     {
+      "representation": "pre_fc_512d",
       "scenario": "balanced",
       "mode": "head-only",
       "sample_accuracy": 0.9286666666666666,
       "sample_macro_f1": 0.9284357033773393
     },
     {
+      "representation": "pre_fc_512d",
       "scenario": "balanced",
       "mode": "finetune",
       "sample_accuracy": 0.912,
       "sample_macro_f1": 0.9113862407687948
     },
     {
+      "representation": "pre_fc_512d",
       "scenario": "unbalanced",
       "mode": "head-only",
       "sample_accuracy": 0.894,
       "sample_macro_f1": 0.8937383093607076
     },
     {
+      "representation": "pre_fc_512d",
       "scenario": "unbalanced",
       "mode": "finetune",
       "sample_accuracy": 0.8846666666666667,
       "sample_macro_f1": 0.8834188855947808
+    },
+    {
+      "representation": "pre_fc_512d",
+      "scenario": "unbalanced_weighted",
+      "mode": "head-only",
+      "sample_accuracy": 0.906,
+      "sample_macro_f1": 0.9060527329659938
+    },
+    {
+      "representation": "pre_fc_512d",
+      "scenario": "unbalanced_weighted",
+      "mode": "finetune",
+      "sample_accuracy": 0.8846666666666667,
+      "sample_macro_f1": 0.882997382808447
+    },
+    {
+      "representation": "post_fc_logits_10d",
+      "scenario": "balanced",
+      "mode": "head-only",
+      "sample_accuracy": 0.9286666666666666,
+      "sample_macro_f1": 0.9284357033773393
+    },
+    {
+      "representation": "post_fc_logits_10d",
+      "scenario": "balanced",
+      "mode": "finetune",
+      "sample_accuracy": 0.912,
+      "sample_macro_f1": 0.9113862407687948
+    },
+    {
+      "representation": "post_fc_logits_10d",
+      "scenario": "unbalanced",
+      "mode": "head-only",
+      "sample_accuracy": 0.894,
+      "sample_macro_f1": 0.8937383093607076
+    },
+    {
+      "representation": "post_fc_logits_10d",
+      "scenario": "unbalanced",
+      "mode": "finetune",
+      "sample_accuracy": 0.8846666666666667,
+      "sample_macro_f1": 0.8834188855947808
+    },
+    {
+      "representation": "post_fc_logits_10d",
+      "scenario": "unbalanced_weighted",
+      "mode": "head-only",
+      "sample_accuracy": 0.906,
+      "sample_macro_f1": 0.9060527329659938
+    },
+    {
+      "representation": "post_fc_logits_10d",
+      "scenario": "unbalanced_weighted",
+      "mode": "finetune",
+      "sample_accuracy": 0.8846666666666667,
+      "sample_macro_f1": 0.882997382808447
     }
   ],
   "caveat": "Each panel has an independently fitted t-SNE coordinate system; compare class mixing and separation patterns, not absolute axes or inter-panel distances."

@@ -1,0 +1,93 @@
+{
+  "training_distribution": "unbalanced only",
+  "loss": "CrossEntropyLoss(weight=class_weights)",
+  "weight_formula": "w_c = n_c^(-gamma) / mean_j[n_j^(-gamma)]",
+  "gamma": 0.5,
+  "train_counts": {
+    "butterfly": 21,
+    "cat": 10,
+    "chicken": 31,
+    "cow": 55,
+    "dog": 65,
+    "elephant": 15,
+    "horse": 26,
+    "sheep": 10,
+    "spider": 48,
+    "squirrel": 19
+  },
+  "class_weights": {
+    "butterfly": 1.03068037,
+    "cat": 1.49359775,
+    "chicken": 0.84830652,
+    "cow": 0.63687222,
+    "dog": 0.58583724,
+    "elephant": 1.21951746,
+    "horse": 0.92629,
+    "sheep": 1.49359775,
+    "spider": 0.68173098,
+    "squirrel": 1.0835697
+  },
+  "selection_metric": "lowest unweighted validation cross-entropy",
+  "weighted_runs": [
+    {
+      "mode": "head-only",
+      "best_epoch": 20,
+      "best_validation_loss": 0.2284175205230713,
+      "history": "D:\\HUST\\Python-Project\\resnet\\11-18\\animals10_singlelabel\\unbalanced_weighted\\head_only\\history.csv",
+      "checkpoint": "D:\\HUST\\Python-Project\\resnet\\11-18\\animals10_singlelabel\\unbalanced_weighted\\head_only\\best.pt"
+    },
+    {
+      "mode": "finetune",
+      "best_epoch": 6,
+      "best_validation_loss": 0.23541770458221437,
+      "history": "D:\\HUST\\Python-Project\\resnet\\11-18\\animals10_singlelabel\\unbalanced_weighted\\finetune\\history.csv",
+      "checkpoint": "D:\\HUST\\Python-Project\\resnet\\11-18\\animals10_singlelabel\\unbalanced_weighted\\finetune\\best.pt"
+    }
+  ],
+  "weighted_metrics": [
+    {
+      "mode": "head-only",
+      "evaluation_set": "validation",
+      "images": "100",
+      "accuracy": "0.94",
+      "macro_precision": "0.9466666666666667",
+      "macro_recall": "0.9400000000000001",
+      "macro_f1": "0.940180754917597",
+      "weighted_f1": "0.940180754917597",
+      "cross_entropy_loss": "0.2284175205230713"
+    },
+    {
+      "mode": "finetune",
+      "evaluation_set": "validation",
+      "images": "100",
+      "accuracy": "0.92",
+      "macro_precision": "0.9284848484848485",
+      "macro_recall": "0.9199999999999999",
+      "macro_f1": "0.9182730444649948",
+      "weighted_f1": "0.9182730444649949",
+      "cross_entropy_loss": "0.23541770458221437"
+    },
+    {
+      "mode": "head-only",
+      "evaluation_set": "test",
+      "images": "25429",
+      "accuracy": "0.9316528373117307",
+      "macro_precision": "0.9313930815085371",
+      "macro_recall": "0.9198244522093997",
+      "macro_f1": "0.9233374398902654",
+      "weighted_f1": "0.9320108183480672",
+      "cross_entropy_loss": "0.24782645236850934"
+    },
+    {
+      "mode": "finetune",
+      "evaluation_set": "test",
+      "images": "25429",
+      "accuracy": "0.9110857682173896",
+      "macro_precision": "0.903528508358183",
+      "macro_recall": "0.892802600378692",
+      "macro_f1": "0.8941539930446366",
+      "weighted_f1": "0.9093092601621074",
+      "cross_entropy_loss": "0.2795012712752881"
+    }
+  ]
+}

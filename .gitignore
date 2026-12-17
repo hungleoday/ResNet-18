@@ -122,3 +122,33 @@ VOC2012/
 !/11-18/animals10_singlelabel/tsne/embeddings.csv
 !/11-18/animals10_singlelabel/tsne/sample_manifest.csv
 !/11-18/animals10_singlelabel/tsne/summary.json
+
+# Publish class-weighted unbalanced experiment code and lightweight outputs
+!/11-18/train_unbalanced_weighted.py
+!/11-18/animals10_singlelabel/comparison_three_conditions.csv
+!/11-18/animals10_singlelabel/per_class_three_conditions.csv
+!/11-18/animals10_singlelabel/per_class_recall_three_conditions.png
+!/11-18/animals10_singlelabel/unbalanced_weighted/
+!/11-18/animals10_singlelabel/unbalanced_weighted/*
+!/11-18/animals10_singlelabel/unbalanced_weighted/head_only/
+!/11-18/animals10_singlelabel/unbalanced_weighted/head_only/*
+!/11-18/animals10_singlelabel/unbalanced_weighted/head_only/history.csv
+!/11-18/animals10_singlelabel/unbalanced_weighted/finetune/
+!/11-18/animals10_singlelabel/unbalanced_weighted/finetune/*
+!/11-18/animals10_singlelabel/unbalanced_weighted/finetune/history.csv
+!/11-18/animals10_singlelabel/unbalanced_weighted/class_weights.csv
+!/11-18/animals10_singlelabel/unbalanced_weighted/summary.json
+!/11-18/animals10_singlelabel/unbalanced_weighted/comparison.csv
+!/11-18/animals10_singlelabel/unbalanced_weighted/per_class_metrics.csv
+!/11-18/animals10_singlelabel/unbalanced_weighted/confusion_matrix_*.png
+!/11-18/animals10_singlelabel/unbalanced_weighted/predictions_*.csv
+!/11-18/animals10_singlelabel/unbalanced_weighted/test_error_examples_*.csv
+!/11-18/animals10_singlelabel/unbalanced_weighted/test_error_gallery_*.html
+!/11-18/animals10_singlelabel/unbalanced_weighted/validation_predictions_*.html
+!/11-18/animals10_singlelabel/unbalanced_weighted/training_curves_*.png
+!/11-18/animals10_singlelabel/unbalanced_weighted/qualitative_images/
+!/11-18/animals10_singlelabel/unbalanced_weighted/qualitative_images/*.jpg
+!/11-18/animals10_singlelabel/unbalanced_weighted/qualitative_images/*.jpeg
+
+# Keep weighted model checkpoints local; they can be regenerated from the run command
+/11-18/animals10_singlelabel/unbalanced_weighted/**/*.pt
