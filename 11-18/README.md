@@ -62,8 +62,10 @@ A ResNet residual block combines a learned transformation with a shortcut connec
 
 $$
 \mathbf{y} = \mathcal{F}(\mathbf{x}, \{W_i\}) + \mathbf{x}.$$
-
-For an input image resized/cropped to **224 × 224 × 3**, ResNet-18 produces a **512-dimensional pooled feature vector**. The new linear layer maps that vector to one logit per animal class. The highest logit is the top-1 prediction.
+<p align="center">
+  <img src="animals10_singlelabel/ResNet18.png" alt="ResNet-18 Architecture" width="85%">
+</p>
+For an input image resized/cropped to 224 × 224 × 3, ResNet-18 produces a 512-dimensional pooled feature vector. The new linear layer maps that vector to one logit per animal class. The highest logit is the top-1 prediction.
 
 
 Training images use random resized crops and random horizontal flips. Validation and test images use resize plus center crop. All images are normalized with the ImageNet channel means and standard deviations.
