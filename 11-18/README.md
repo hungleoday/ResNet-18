@@ -221,85 +221,7 @@ python .\11-18\visualize_tsne_animals10.py `
 ```
 
 Outputs are written to `animals10_singlelabel/tsne/`: `tsne_feature_space.png` and `.svg` show the 512-D pre-`fc` representation, `tsne_logits_space.png` shows the 10-D post-`fc` logits, `embeddings.csv` contains both sets of coordinates, and `sample_manifest.csv` records the shared image sample. `summary.json` stores the parameters and sample metrics.
-
-## VII. Example Predictions and Error Review
-
-The three examples below come from the Balanced + Head-only holdout-test predictions. Class labels are the labels inherited from the image folders. In this single-label multiclass task, every wrong prediction is both a false negative for the actual folder class and a false positive for the predicted class.
-
-| Correct classification | False negative for the folder class | Borderline false positive for the predicted class |
-|:---:|:---:|:---:|
-| ![Correct butterfly classification](animals10_singlelabel/qualitative_images/butterfly__OIP-39DZZXHW0VQwcFBD-01USQAAAA.jpg) | ![Image in cat folder classified as dog](animals10_singlelabel/qualitative_images/cat__1446.jpg) | ![Image in spider folder classified as butterfly](animals10_singlelabel/qualitative_images/review_borderline_spider_as_butterfly.jpeg) |
-| `OIP-39DZZXHW0VQwcFBD-01USQAAAA.jpeg`<br>Actual: **butterfly**<br>Score: **1.0000**<br>Predicted: **butterfly** | `1446.jpeg`<br>Folder label: **cat**<br>Score: **0.9964**<br>Predicted: **dog** | `OIP-tpJTm9Vgs4yJJLibYio1xAHaFj.jpeg`<br>Folder label: **spider**<br>Predicted: **butterfly** (**0.5002**)<br>Spider score: **0.4311** |
-
-### What the examples show
-
-- Correct classification: the butterfly is clearly visible and the model predicts the folder label correctly with a high score.
-- Possible source-label error: the image stored in the `cat` folder visibly appears to show a dog. The model predicts `dog` with confidence `0.9964`. This looks like a possible mislabeled source image, so it should be checked against the original dataset before counting it as a genuine model error on a cat.
-- Low-confidence class confusion: the image stored in the `spider` folder is predicted as `butterfly`. The predicted-class score is `0.5002`, while the spider score is `0.4311`, a difference of `0.0691`. This is a borderline example based on the model's class scores. Multiclass softmax does not use a binary `0.5` decision threshold; `0.5002` is reported as the top-class probability, not as a threshold test.
-
-These image reviews are observations, not explanations of the model's internal reasoning. Folder labels can be noisy, and some photos can contain multiple animals. Inspect the original image and label before drawing conclusions about a particular error.
-
-For more examples, open the generated galleries:
-- [Balanced validation predictions](animals10_singlelabel/validation_predictions_balanced.html)
-- [Unbalanced validation predictions](animals10_singlelabel/validation_predictions_unbalanced.html)
-- [Balanced holdout-test error gallery](animals10_singlelabel/test_error_gallery_balanced.html)
-- [Unbalanced holdout-test error gallery](animals10_singlelabel/test_error_gallery_unbalanced.html)
-
-Per-image predictions and confidence scores are saved in `predictions_balanced_validation.csv`, `predictions_balanced_test.csv`, `predictions_unbalanced_validation.csv`, and `predictions_unbalanced_test.csv`. Short error notes in the gallery are heuristic descriptions based on the predicted class and confidence; they are not causal explanations of the model. Inspect the image and its folder-derived label before deciding why a particular prediction is wrong.
-
-## VIII. Discussion and Conclusion
-
-Across the original Balanced + CE and Unbalanced + CE baselines, Head-only achieved higher holdout-test Macro-F1 than full fine-tuning in this split. The added class-weighted experiment tests whether reweighting the same unbalanced training images changes that result; its per-strategy metrics and class-level trade-offs are reported in Section X, “Handling Class Imbalance with Class-Weighted Cross-Entropy.” Overall conclusions are specific to this 300-image training budget, fixed split, and single seed.
-
-For the best run, chicken and spider have the highest class F1 scores (`0.9693` and `0.9742`). Cow (`0.8444`), sheep (`0.8755`), and horse (`0.8844`) are more difficult classes. The unbalanced Head-only model has notably lower Recall for sheep (`0.6642`) than the balanced Head-only model (`0.9232`), consistent with the much smaller sheep training quota in the unbalanced case. This is an observed association in this experiment and does not by itself prove the cause of every error.
-
-The validation set contains only 100 images (10 per class), so validation metrics have high sampling uncertainty. Results are from one seeded split and one training run per condition. Repeating the experiment over multiple seeds would provide a more reliable estimate of the effect of class balance and training strategy. The holdout test follows the original Animals-10 distribution, so Accuracy should be interpreted together with Macro-F1, per-class Recall, and the confusion matrices.
-
-## IX. Project Files
-
-### Run the experiment
-
-From the repository root, install the required packages if needed:
-
-```powershell
-python -m pip install torch torchvision pillow matplotlib numpy
-```
-
-Run the script with a separate output directory to preserve the results reported above:
-
-```powershell
-python .\11-18\train_animals10_singlelabel.py `
-  --raw-root ".\11-18\raw-img" `
-  --split-root ".\11-18\animals10_splits" `
-  --output-dir ".\11-18\animals10_singlelabel_reproduced" `
-  --seed 42 --epochs 20 --patience 5 --batch-size 16 --eval-batch-size 64
-```
-
-The script creates the split folders if they do not exist, then trains all four configurations and writes the metrics, plots, prediction tables, and galleries. Add `--prepare-only` to create the split without starting training. The model weights are saved as `best.pt` under each scenario/mode folder in the selected output directory.
-
-
-
-### Output files
-
-```text
-├── train_animals10_singlelabel.py          # Split preparation, training, evaluation, plotting, and report generation
-├── animals10_splits/
-│   ├── split_manifest.csv                  # Per-image assignment to validation, train pool, unused pool, or holdout test
-│   └── split_summary.json                  # Seed, class counts, and split totals
-└── animals10_singlelabel/
-    ├── README.md                           # Automatically generated experiment summary
-    ├── REPORT.md                           # Detailed results and interpretation report
-    ├── comparison.csv                      # Overall metrics for the four configurations on validation and holdout test
-    ├── per_class_metrics.csv               # Per-class metrics and one-vs-rest confusion counts
-    ├── predictions_*.csv                   # Per-image actual label, predicted labels, and confidence scores
-    ├── confusion_matrix_*.png              # Confusion matrix plots
-    ├── training_curves_*.png               # Loss, Accuracy, and Macro-F1 curves by epoch
-    ├── test_error_gallery_*.html           # Browser-viewable test error examples with images
-    └── {balanced,unbalanced}/
-        └── <strategy>/
-            └── best.pt                     # Best validation-loss checkpoint for each run
-```
-## X. Handling Class Imbalance with Class-Weighted Cross-Entropy
+## VII. Handling Class Imbalance with Class-Weighted Cross-Entropy
 
 ### Experimental design
 
@@ -394,6 +316,84 @@ python .\11-18\train_unbalanced_weighted.py `
 ```
 
 The script trains only the unbalanced Head-only and Fine-tune configurations and writes their histories, best checkpoints, confusion matrices, per-image predictions, and galleries. The shared three-condition tables and class-recall plot are saved at the experiment root. Checkpoints are intentionally excluded from Git; reproduce them with the command above.
+## VIII. Example Predictions and Error Review
+
+The three examples below come from the Balanced + Head-only holdout-test predictions. Class labels are the labels inherited from the image folders. In this single-label multiclass task, every wrong prediction is both a false negative for the actual folder class and a false positive for the predicted class.
+
+| Correct classification | False negative for the folder class | Borderline false positive for the predicted class |
+|:---:|:---:|:---:|
+| ![Correct butterfly classification](animals10_singlelabel/qualitative_images/butterfly__OIP-39DZZXHW0VQwcFBD-01USQAAAA.jpg) | ![Image in cat folder classified as dog](animals10_singlelabel/qualitative_images/cat__1446.jpg) | ![Image in spider folder classified as butterfly](animals10_singlelabel/qualitative_images/review_borderline_spider_as_butterfly.jpeg) |
+| `OIP-39DZZXHW0VQwcFBD-01USQAAAA.jpeg`<br>Actual: **butterfly**<br>Score: **1.0000**<br>Predicted: **butterfly** | `1446.jpeg`<br>Folder label: **cat**<br>Score: **0.9964**<br>Predicted: **dog** | `OIP-tpJTm9Vgs4yJJLibYio1xAHaFj.jpeg`<br>Folder label: **spider**<br>Predicted: **butterfly** (**0.5002**)<br>Spider score: **0.4311** |
+
+### What the examples show
+
+- Correct classification: the butterfly is clearly visible and the model predicts the folder label correctly with a high score.
+- Possible source-label error: the image stored in the `cat` folder visibly appears to show a dog. The model predicts `dog` with confidence `0.9964`. This looks like a possible mislabeled source image, so it should be checked against the original dataset before counting it as a genuine model error on a cat.
+- Low-confidence class confusion: the image stored in the `spider` folder is predicted as `butterfly`. The predicted-class score is `0.5002`, while the spider score is `0.4311`, a difference of `0.0691`. This is a borderline example based on the model's class scores. Multiclass softmax does not use a binary `0.5` decision threshold; `0.5002` is reported as the top-class probability, not as a threshold test.
+
+These image reviews are observations, not explanations of the model's internal reasoning. Folder labels can be noisy, and some photos can contain multiple animals. Inspect the original image and label before drawing conclusions about a particular error.
+
+For more examples, open the generated galleries:
+- [Balanced validation predictions](animals10_singlelabel/validation_predictions_balanced.html)
+- [Unbalanced validation predictions](animals10_singlelabel/validation_predictions_unbalanced.html)
+- [Balanced holdout-test error gallery](animals10_singlelabel/test_error_gallery_balanced.html)
+- [Unbalanced holdout-test error gallery](animals10_singlelabel/test_error_gallery_unbalanced.html)
+
+Per-image predictions and confidence scores are saved in `predictions_balanced_validation.csv`, `predictions_balanced_test.csv`, `predictions_unbalanced_validation.csv`, and `predictions_unbalanced_test.csv`. Short error notes in the gallery are heuristic descriptions based on the predicted class and confidence; they are not causal explanations of the model. Inspect the image and its folder-derived label before deciding why a particular prediction is wrong.
+
+## IX. Discussion and Conclusion
+
+Across the original Balanced + CE and Unbalanced + CE baselines, Head-only achieved higher holdout-test Macro-F1 than full fine-tuning in this split. The added class-weighted experiment tests whether reweighting the same unbalanced training images changes that result; its per-strategy metrics and class-level trade-offs are reported in Section X, “Handling Class Imbalance with Class-Weighted Cross-Entropy.” Overall conclusions are specific to this 300-image training budget, fixed split, and single seed.
+
+For the best run, chicken and spider have the highest class F1 scores (`0.9693` and `0.9742`). Cow (`0.8444`), sheep (`0.8755`), and horse (`0.8844`) are more difficult classes. The unbalanced Head-only model has notably lower Recall for sheep (`0.6642`) than the balanced Head-only model (`0.9232`), consistent with the much smaller sheep training quota in the unbalanced case. This is an observed association in this experiment and does not by itself prove the cause of every error.
+
+The validation set contains only 100 images (10 per class), so validation metrics have high sampling uncertainty. Results are from one seeded split and one training run per condition. Repeating the experiment over multiple seeds would provide a more reliable estimate of the effect of class balance and training strategy. The holdout test follows the original Animals-10 distribution, so Accuracy should be interpreted together with Macro-F1, per-class Recall, and the confusion matrices.
+
+## X. Project Files
+
+### Run the experiment
+
+From the repository root, install the required packages if needed:
+
+```powershell
+python -m pip install torch torchvision pillow matplotlib numpy
+```
+
+Run the script with a separate output directory to preserve the results reported above:
+
+```powershell
+python .\11-18\train_animals10_singlelabel.py `
+  --raw-root ".\11-18\raw-img" `
+  --split-root ".\11-18\animals10_splits" `
+  --output-dir ".\11-18\animals10_singlelabel_reproduced" `
+  --seed 42 --epochs 20 --patience 5 --batch-size 16 --eval-batch-size 64
+```
+
+The script creates the split folders if they do not exist, then trains all four configurations and writes the metrics, plots, prediction tables, and galleries. Add `--prepare-only` to create the split without starting training. The model weights are saved as `best.pt` under each scenario/mode folder in the selected output directory.
+
+
+
+### Output files
+
+```text
+├── train_animals10_singlelabel.py          # Split preparation, training, evaluation, plotting, and report generation
+├── animals10_splits/
+│   ├── split_manifest.csv                  # Per-image assignment to validation, train pool, unused pool, or holdout test
+│   └── split_summary.json                  # Seed, class counts, and split totals
+└── animals10_singlelabel/
+    ├── README.md                           # Automatically generated experiment summary
+    ├── REPORT.md                           # Detailed results and interpretation report
+    ├── comparison.csv                      # Overall metrics for the four configurations on validation and holdout test
+    ├── per_class_metrics.csv               # Per-class metrics and one-vs-rest confusion counts
+    ├── predictions_*.csv                   # Per-image actual label, predicted labels, and confidence scores
+    ├── confusion_matrix_*.png              # Confusion matrix plots
+    ├── training_curves_*.png               # Loss, Accuracy, and Macro-F1 curves by epoch
+    ├── test_error_gallery_*.html           # Browser-viewable test error examples with images
+    └── {balanced,unbalanced}/
+        └── <strategy>/
+            └── best.pt                     # Best validation-loss checkpoint for each run
+```
+
 
 ## References
 
